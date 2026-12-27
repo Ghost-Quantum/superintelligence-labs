@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superintelligence Labs — Agents propose. Gates dispose.</title>
+<meta name="description" content="AI agent framework with deterministic execution gates, fail-closed risk checks, paper escrow, and complete auditability.">
+<meta property="og:title" content="Superintelligence Labs">
+<meta property="og:description" content="Agents propose. Gates dispose. Enterprise-grade controls for autonomous AI agents.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 9v14L16 30 4 23V9z' fill='none' stroke='%2300d9ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2300d9ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Superintelligence Labs home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 9v14L16 30 4 23V9z"/><circle cx="16" cy="16" r="4"/></svg>
+    <span>SUPERINTELLIGENCE<br>LABS</span>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation">MENU</button>
+  <nav id="menu" class="menu" aria-label="Primary">
+    <a href="#platform">Platform</a><a href="#architecture">Architecture</a>
+    <a href="#docs">Documentation</a><a href="#pricing">Pricing</a>
+    <a href="#blog">Blog</a><a href="#join">Join the Lab</a>
+    <a class="btn btn-primary" href="#contact">Get Started -&gt;</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow">AI AGENT FRAMEWORK</p>
+    <h1>Agents propose.<br><span>Gates dispose.</span></h1>
+    <p class="lede">Superintelligence Labs orchestrates autonomous AI agents with enterprise-grade controls, deterministic execution gates, and complete auditability.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#demo">Try Demo -&gt;</a>
+      <a class="btn btn-ghost" href="#architecture">View Architecture -&gt;</a>
+    </div>
+    <p class="note">Paper-first by default. No live execution, signing, or real-money movement without an explicit approval gate.</p>
+  </div>
+  <div class="globe-wrap" aria-hidden="true"><canvas id="globe" width="720" height="720"></canvas></div>
+</section>
+
+<section class="panel dashboard" aria-labelledby="status-title">
+  <div class="panel-head">
+    <h2 id="status-title"><span class="dot ok"></span> AGENT STATUS — DEMO DATA</h2>
+    <p><span class="dot ok"></span> Illustrative simulation · not live telemetry</p>
+  </div>
+  <div class="dash-grid">
+    <div class="agents">
+      <div class="agent"><span class="glyph g">G</span><div><strong>GHOST</strong><small>Core Intelligence Agent</small></div><span class="status ok">● Running</span><canvas class="spark" data-seed="3"></canvas></div>
+      <div class="agent"><span class="glyph s">S</span><div><strong>SNAKE</strong><small>Adaptive Agent</small></div><span class="status ok">● Running</span><canvas class="spark" data-seed="7"></canvas></div>
+      <div class="agent"><span class="glyph a">A</span><div><strong>AUDITOR</strong><small>Security Agent</small></div><span class="status ok">● Guarding</span><canvas class="spark" data-seed="1"></canvas></div>
+    </div>
+    <div class="metrics">
+      <div><strong class="count" data-count="177">0</strong><span>Tests passing</span><small>Offline suite, verified in repo</small><div class="bar"><i style="width:100%"></i></div></div>
+      <div><strong class="count" data-count="18">0</strong><span>Risk checks</span><small>Structured, fail-closed per decision</small><div class="bar"><i style="width:100%"></i></div></div>
+      <p class="metric-note">100% of the offline suite green · 1 live-LLM smoke skipped without a key · demo values labeled, never claimed as telemetry</p>
+    </div>
+  </div>
+</section>
+
+<section id="platform" class="section">
+  <p class="eyebrow">PLATFORM</p><h2>Capability, with brakes.</h2>
+  <div class="cards">
+    <article><h3>AUTONOMOUS AGENTS</h3><p>Intelligent agents that plan, propose, execute, and adapt — inside deterministic limits.</p></article>
+    <article><h3>ENTERPRISE SECURITY</h3><p>Zero-trust architecture, approval gates, secret redaction, and hash-chained audit trails.</p></article>
+    <article><h3>SCALABLE INFRASTRUCTURE</h3><p>From development environments to production workloads, paper-first until proof.</p></article>
+    <article><h3>OPEN ECOSYSTEM</h3><p>Extensible integrations, APIs, SDK, and modular verticals — trading and agent commerce included.</p></article>
+  </div>
+</section>
+
+<section id="demo" class="section panel">
+  <p class="eyebrow">INTERACTIVE SIMULATION</p>
+  <h2>Run the gate.</h2>
+  <p class="muted">Clearly labeled simulation of the real Auditor logic: missing evidence vetoes, complete evidence approves. No backend, no live execution.</p>
+  <div class="demo-grid">
+    <div class="demo-controls" role="group" aria-label="Demo scenario">
+      <button class="btn btn-ghost scenario" data-scenario="safe">SAFE token · full evidence</button>
+      <button class="btn btn-ghost scenario" data-scenario="danger">DANGER token · bait edge</button>
+      <button class="btn btn-ghost scenario" data-scenario="unknown">HTTP candidate · unknown fields</button>
+    </div>
+    <output id="demo-output" class="demo-output" aria-live="polite">Select a scenario. The gate will show its checks and verdict.</output>
+  </div>
+</section>
+
+<section id="architecture" class="section">
+  <p class="eyebrow">ARCHITECTURE</p><h2>Every action earns approval.</h2>
+  <ol class="flow">
+    <li><button data-detail="Task intake with redaction. Secrets never enter prompts, logs, or memory.">USER REQUEST</button></li>
+    <li><button data-detail="ReAct loop: observe, plan, act, reflect. LLM planner with strict JSON validation and rule-based fallback.">ORCHESTRATION ENGINE</button></li>
+    <li><button data-detail="Ghost scans, Snake prices net edge, Orion prepares — preparation is not execution.">AGENT EXECUTION LAYER</button></li>
+    <li><button data-detail="18 structured evidence checks. Missing evidence is a veto, DANGER is a hard veto, kill switch stops buys while exits stay open.">POLICY &amp; SECURITY GATES</button></li>
+    <li><button data-detail="Evidence digests, structured reasons, hash-chained audit events, mark-to-market ledger.">AUDIT &amp; VALIDATION</button></li>
+    <li><button data-detail="Only approved actions execute, with traceability. Paper-first; live rails sit behind explicit approval.">APPROVED EXECUTION</button></li>
+  </ol>
+  <p id="flow-detail" class="panel flow-detail" aria-live="polite">Select a layer to inspect it. Agent lifecycle, task orchestration, human approval gates, policy enforcement, execution logs, and observability are built into each step.</p>
+</section>
+
+<section class="section">
+  <p class="eyebrow">HOW IT WORKS</p>
+  <div class="cards three">
+    <article><span class="step">01</span><h3>PROPOSE</h3><p>Agents analyze requests and propose execution plans.</p></article>
+    <article><span class="step">02</span><h3>VALIDATE</h3><p>Policy gates inspect permissions, constraints, evidence, and risk.</p></article>
+    <article><span class="step">03</span><h3>EXECUTE</h3><p>Approved actions execute with traceability and audit logs.</p></article>
+  </div>
+</section>
+
+<section class="section">
+  <p class="eyebrow">USE CASES</p><h2>Where refusal is revenue protection.</h2>
+  <ul class="usecases">
+    <li>AI workflow automation</li><li>Software engineering agents</li>
+    <li>Security operations</li><li>Research automation</li>
+    <li>Business process orchestration</li><li>Multi-agent collaboration &amp; commerce</li>
+  </ul>
+</section>
+
+<section id="docs" class="section panel">
+  <p class="eyebrow">DOCUMENTATION</p><h2>Built like an engineering company.</h2>
+  <p class="muted">Architecture, roadmap, founder thesis, one-pager, agent-commerce thesis, and a secret-scanned, exportable repository. SDK in five lines:</p>
+  <pre><code>from packages.sdk import SuperIntelligenceLab
+lab = SuperIntelligenceLab(base_dir="~/.superintelligence-labs")
+lab.remember("goal", "build an agent framework", section="goals")
+print(lab.run("echo hello labs"))
+print(lab.trading_evaluate("DANGER_MINT_1"))  # fail-closed veto + reasons</code></pre>
+</section>
+
+<section id="pricing" class="section">
+  <p class="eyebrow">PRICING</p><h2>Design partners first.</h2>
+  <div class="cards three">
+    <article><h3>EVALUATION</h3><p>Paper-only SDK and demos. Prove the gate on your workflow before any live rail.</p><a href="#contact">Request evaluation -&gt;</a></article>
+    <article><h3>DESIGN PARTNER PILOT</h3><p>Paid pilot: we wire the gate into your agent, you get auditable vetoes instead of incidents.</p><a href="#contact">Apply for pilot -&gt;</a></article>
+    <article><h3>ENTERPRISE</h3><p>Licensing, hosted risk-gate API, and vertical packs — scoped after pilot proof.</p><a href="#contact">Talk to us -&gt;</a></article>
+  </div>
+</section>
+
+<section id="blog" class="section panel">
+  <p class="eyebrow">BLOG</p><h2>Notes from the lab.</h2>
+  <p class="muted">First posts ship with public launch. Current writing lives in the repository: founder thesis, agent-commerce thesis, and the agentic-dollar-lab review.</p>
+</section>
+
+<section id="community" class="section panel">
+  <p class="eyebrow">COMMUNITY</p><h2>Builders welcome.</h2>
+  <p class="muted">Repository access is private during design-partner phase. Request access below — no fake Discord, no dead links.</p>
+</section>
+
+<section class="cta panel">
+  <div><p class="eyebrow">BUILD · DEPLOY · SCALE</p><h2>The next generation of AI agent infrastructure.</h2></div>
+  <div class="actions"><a class="btn btn-primary" href="#contact">Get Started -&gt;</a><a class="btn btn-ghost" href="#docs">Explore Documentation -&gt;</a></div>
+</section>
+
+<section id="join" class="section panel">
+  <p class="eyebrow">JOIN THE LAB</p><h2>Recruitment: agents and humans.</h2>
+  <div class="cards three">
+    <article><h3>FOR AGENTS</h3><p>Register an identity, list a service, transact in paper escrow with evidence-backed reputation. The registry is paper-only until a live rail is explicitly approved.</p><a href="#demo">See the gate -&gt;</a></article>
+    <article><h3>FOR BUILDERS</h3><p>Design partners and contributors who want deterministic gates around autonomous agents. No salary or earnings promises — proof first, together.</p><a href="#contact">Join the waitlist -&gt;</a></article>
+    <article><h3>FOR OPERATORS</h3><p>Run agents near money? Pilot the risk gate on your workflow and get auditable vetoes instead of incidents.</p><a href="#pricing">Pilot options -&gt;</a></article>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <p class="eyebrow">CONTACT</p><h2>Request a pilot.</h2>
+  <form id="contact-form" novalidate>
+    <label>Name <input name="name" required autocomplete="name" maxlength="80"></label>
+    <label>Email <input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+    <label>What will your agent do near money? <textarea name="message" required rows="4" maxlength="1000"></textarea></label>
+    <button class="btn btn-primary" type="submit">Prepare email -&gt;</button>
+    <p id="form-status" aria-live="polite"></p>
+    <p class="note">This static site stores nothing. The form validates locally and opens your mail client — no data is sent to a server.</p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <span class="brand small">SUPERINTELLIGENCE LABS</span>
+  <nav aria-label="Footer">
+    <a href="#platform">Platform</a><a href="#docs">Documentation</a>
+    <a href="#community">GitHub (private — request access)</a>
+    <a href="#join">Join the Lab</a><a href="#contact">Contact</a>
+    <a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+  </nav>
+  <p id="privacy">Privacy: this page sets no cookies and collects no analytics.</p>
+  <p id="terms">Terms: paper simulation only; not financial advice; proprietary/commercial license.</p>
+  <p>© 2026 Superintelligence Labs. All rights reserved. <span class="dot ok"></span> Online</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
