@@ -29,6 +29,8 @@ examples/trading_demo.py buy -> mark-to-market -> sell -> PnL, then veto
 examples/commerce_demo.py two agents transact in paper credits
 ```
 
+Live site: https://superintelligence-labs-sooty.vercel.app · Early Access Kit ($49, instant ZIP): https://buy.polar.sh/polar_cl_toVb3rOFhOOxA5KEvcpVAnn0jOQv889QEbjG73x1Ru7
+
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the diagram,
 [docs/ROADMAP.md](docs/ROADMAP.md) for what is next,
 [docs/FOUNDER_THESIS.md](docs/FOUNDER_THESIS.md) and
