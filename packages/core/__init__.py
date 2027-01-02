@@ -1,5 +1,16 @@
 """Core: ReAct agent, planner, orchestrator, safety policy, LLM providers."""
 from packages.core.agent import Agent, AgentResult, StepRecord
+from packages.core.contracts import (
+    ContractError,
+    ContractRuntime,
+    EvidenceStore,
+    GrantPolicy,
+    Layer,
+    Manifest,
+    fake_clock_layer,
+    mem_fs_layer,
+    paper_wallet_layer,
+)
 from packages.core.llm import (
     LLMError,
     LLMProvider,
@@ -15,6 +26,15 @@ from packages.core.safety import SafetyError, SafetyPolicy, redact
 
 __all__ = [
     "Agent",
+    "ContractError",
+    "ContractRuntime",
+    "EvidenceStore",
+    "GrantPolicy",
+    "Layer",
+    "Manifest",
+    "fake_clock_layer",
+    "mem_fs_layer",
+    "paper_wallet_layer",
     "AgentResult",
     "LLMError",
     "LLMProvider",

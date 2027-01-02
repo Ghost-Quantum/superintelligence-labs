@@ -19,14 +19,7 @@ const counterObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
     const el = entry.target;
-    const target = Number(el.dataset.count);
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / 900);
-      el.textContent = String(Math.round(target * p));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+    el.textContent = el.dataset.count;
     counterObserver.unobserve(el);
   }
 }, { threshold: 0.4 });
@@ -148,5 +141,5 @@ form.addEventListener("submit", (e) => {
   const subject = encodeURIComponent(`Design partner pilot — ${name}`);
   const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
   status.textContent = "Opening your mail client. Nothing was stored or sent by this site.";
-  location.href = `mailto:?subject=${subject}&body=${body}`;
+  location.href = `mailto:emailresult94@gmail.com?subject=${subject}&body=${body}`;
 });

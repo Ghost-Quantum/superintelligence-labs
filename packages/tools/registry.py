@@ -26,6 +26,14 @@ class ToolSpec:
     name: str
     description: str
     func: Callable[..., Any]
+    needs: tuple[str, ...] = ()
+    fails: tuple[str, ...] = ()
+
+    @property
+    def manifest(self):  # -> Manifest
+        from packages.core.contracts import Manifest
+        return Manifest(name=self.name, needs=frozenset(self.needs),
+                        fails=frozenset(self.fails), kind="tool")
 
     def parameters(self) -> list[str]:
         return list(inspect.signature(self.func).parameters)
@@ -40,6 +48,8 @@ class ToolRegistry:
         func: Callable[..., Any],
         name: str | None = None,
         description: str = "",
+        needs: tuple[str, ...] = (),
+        fails: tuple[str, ...] = (),
     ) -> Callable[..., Any]:
         tool_name = name or func.__name__
         if tool_name in self._tools:
@@ -50,6 +60,8 @@ class ToolRegistry:
             if (func.__doc__ or "").strip()
             else "",
             func=func,
+            needs=tuple(needs),
+            fails=tuple(fails),
         )
         return func
 
@@ -57,11 +69,14 @@ class ToolRegistry:
         self,
         name: str | None = None,
         description: str = "",
+        needs: tuple[str, ...] = (),
+        fails: tuple[str, ...] = (),
     ) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         """Decorator form of :meth:`register`."""
 
         def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
-            return self.register(func, name=name, description=description)
+            return self.register(func, name=name, description=description,
+                                 needs=needs, fails=fails)
 
         return decorator
 
@@ -81,16 +96,32 @@ class ToolRegistry:
                 "name": spec.name,
                 "description": spec.description,
                 "parameters": spec.parameters(),
+                "needs": sorted(spec.needs),
+                "fails": sorted(spec.fails),
             }
             for spec in (self._tools[name] for name in self.list_tools())
         ]
 
-    def call(self, name: str, **kwargs: Any) -> Any:
+    def call(self, name: str, *, grants: Any = None,
+             layers: Any = (), **kwargs: Any) -> Any:
         spec = self.get(name)
-        # Bind first so a wrong argument fails with a clear TypeError
-        # before the tool body runs.
-        inspect.signature(spec.func).bind(**kwargs)
-        return spec.func(**kwargs)
+        if not spec.needs and not spec.fails:
+            # Legacy path: no contract declared, behaviour unchanged.
+            inspect.signature(spec.func).bind(**kwargs)
+            return spec.func(**kwargs)
+        # Contract path: needs/fails enforced, host caps default-deny.
+        # A ``ctx`` parameter, if present, receives the capability
+        # context; it is not a caller-supplied argument.
+        from packages.core.contracts import ContractRuntime
+        params = inspect.signature(spec.func).parameters
+        inject = "ctx" in params
+        bind_kwargs = dict(kwargs)
+        if inject:
+            bind_kwargs.setdefault("ctx", None)
+        inspect.signature(spec.func).bind(**bind_kwargs)
+        runtime = ContractRuntime(grants=grants, layers=layers)
+        return runtime.call(spec.manifest, spec.func,
+                            inject_ctx=inject, **kwargs)
 
     def __contains__(self, name: str) -> bool:
         return name in self._tools
@@ -105,9 +136,12 @@ default_registry = ToolRegistry()
 def tool(
     name: str | None = None,
     description: str = "",
+    needs: tuple[str, ...] = (),
+    fails: tuple[str, ...] = (),
 ) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """Register a function on :data:`default_registry`."""
-    return default_registry.tool(name=name, description=description)
+    return default_registry.tool(name=name, description=description,
+                                 needs=needs, fails=fails)
 
 
 # -- Trading vertical tools (Phase 4) -----------------------------------
